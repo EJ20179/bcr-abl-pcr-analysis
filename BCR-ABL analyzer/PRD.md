@@ -1,8 +1,8 @@
 # PRD — BCR-ABL RQ-PCR 분석 시스템
 
-**문서 버전:** 1.4  
+**문서 버전:** 1.5  
 **작성일:** 2026-04-30  
-**최종 수정:** 2026-07-10  
+**최종 수정:** 2026-12-07  
 **작성자:** EJ20179  
 **배포 URL:** https://bcr-abl-pcr-analysis.vercel.app  
 **상태:** 확정
@@ -151,8 +151,8 @@ Cols N~AB : ABL 영역
 
 | 검사명 | 결과값 규칙 |
 |--------|------------|
-| BCR::ABL1 copy number | 정수 / LOD 미만·0이면 `<3` |
-| ABL1 copy number | 정수 |
+| BCR::ABL1 copy number | 정수, 천 단위 쉼표 텍스트 (예: `123,456`) / LOD 미만·0이면 `<3` |
+| ABL1 copy number | 정수, 천 단위 쉼표 텍스트 (예: `123,456`) |
 | NCN | 소수 4자리 / LOD 미만이면 `<0.0026` |
 | BCR::ABL1 %IS | 소수 4자리 / LOD 미만이면 `<0.0026` |
 | Molecular response | Complete / Major / No Major Molecular Response |
@@ -250,6 +250,15 @@ Work List 탭의 각 환자 카드에서 직전 보고서 이미지를 붙여넣
 |------|------|
 | K/2 보정 계산 버그 수정 | Replicate 2개 중 아래 행에만 유효 데이터가 있는 경우, 검사 시트 NCN(Quanti Mean)(AA열)/IS-NCN(AB열)이 0으로 잘못 계산되던 버그 수정. Ct/Quantity 계산 시 이미 K/2 보정을 반영한 환자·컨트롤 결과값(NCN/IS-NCN)을 재사용하도록 변경하여, 위/아래 행 중 어느 쪽에 실제 데이터가 있어도 정확히 계산되어 윗행(첫 replicate)에 기록됨 |
 | 검사 시트 Molecular 표기 변경 | 검사 시트 한정으로 Y열(환자별 Molecular 결과)·Z열(판정 기준 범례)을 약어(No MMR/MMR/CMR)로 표기하고 판정별 글자색(파랑/갈색/빨강) 적용. 검사결과·환자결과·표 값·work list 값 시트 및 화면 UI는 기존 풀네임(Complete/Major/No Major Molecular Response) 표기 유지 |
+
+### v1.5 (2026-12-07)
+
+| 항목 | 내용 |
+|------|------|
+| copy number 천 단위 쉼표 | BCR::ABL1 / ABL1 copy number를 정수 + 천 단위 쉼표로 표기 (예: 123,456) |
+| 적용 범위 | 화면(환자·요약·보고서·Work List 탭, 클릭/전체 복사 포함), Excel 검사·검사결과·work list 값 시트(텍스트), 표 값 시트(숫자 유지 + `#,##0` 표시 형식) |
+| LIS Export | copy number를 쉼표 포함 **텍스트**로 출력 (LIS가 문자로 인식하도록 구성됨). `<3` 등 LOD 처리는 기존과 동일 |
+| 미적용 | 환자결과·컨트롤·Raw 시트의 Quantity 원시값(소수 포함)은 기존 그대로 |
 
 ---
 
