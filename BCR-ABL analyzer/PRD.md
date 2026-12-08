@@ -1,8 +1,8 @@
 # PRD — BCR-ABL RQ-PCR 분석 시스템
 
-**문서 버전:** 1.5  
+**문서 버전:** 1.6  
 **작성일:** 2026-04-30  
-**최종 수정:** 2026-12-07  
+**최종 수정:** 2026-12-08  
 **작성자:** EJ20179  
 **배포 URL:** https://bcr-abl-pcr-analysis.vercel.app  
 **상태:** 확정
@@ -90,6 +90,7 @@ qPCR 원시 데이터를 업로드하면 BCR-ABL/ABL 정량 분석, QC 판정, I
 
 ```
 Cols A~L  : BCR-ABL 영역
+  - 행 순서: 표준(SP) → 환자 → PC1 → PC2 → HC → IS-CAL → H2O(NTC)
   - SampleNo. / Sample Name / Target Name / Reporter / Quencher
   - Ct / Ct Mean / Ct SD / Quantity / Quantity Mean / Quantity SD
   - 표준곡선 이미지 (데이터 하단, JSZip으로 삽입)
@@ -259,6 +260,12 @@ Work List 탭의 각 환자 카드에서 직전 보고서 이미지를 붙여넣
 | 적용 범위 | 화면(환자·요약·보고서·Work List 탭, 클릭/전체 복사 포함), Excel 검사·검사결과·work list 값 시트(텍스트), 표 값 시트(숫자 유지 + `#,##0` 표시 형식) |
 | LIS Export | copy number를 쉼표 포함 **텍스트**로 출력 (LIS가 문자로 인식하도록 구성됨). `<3` 등 LOD 처리는 기존과 동일 |
 | 미적용 | 환자결과·컨트롤·Raw 시트의 Quantity 원시값(소수 포함)은 기존 그대로 |
+
+### v1.6 (2026-12-08)
+
+| 항목 | 내용 |
+|------|------|
+| 검사 시트 H2O 행 누락 수정 | H2O(Task=NTC)가 컨트롤 목록에 포함되지 않아 검사 시트에서 빠지던 버그 수정(v1.0부터 존재). 원시 데이터에서 직접 찾아 IS-CAL 아래에 BCR-ABL/ABL 2행 출력 (SampleNo. 빈칸, NCN/IS-NCN 계산 없음 — 기존 Excel 양식과 동일) |
 
 ---
 
